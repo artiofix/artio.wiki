@@ -11,6 +11,8 @@
 * The **Builder Module** is called by application code to generate valid FIX messages.
 * The **Logger Module** ensures that messages and any relevant business logic is completely persisted.
 
+![Modules](FIX-Gateway%20Modules.png)
+
 # Message Flow
 
 *Message from a client*
