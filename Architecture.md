@@ -1,4 +1,8 @@
 
+# The Big Picture
+
+![Big Picture](FIX-Gateway%20Architecture.png)
+
 # Modules
 
 * The **Framer Module** handles incoming requests from TCP connections and identifies individual messages from a constant stream of TCP stream data.
