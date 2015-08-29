@@ -24,7 +24,11 @@ Run the benchmark client:
 
 ## From Scratch
 
-Pick an Ubuntu HVM image, at least a c3.2xlarge.
+If you want to build an EC2 image from scratch,
+
+1. Pick an Ubuntu HVM image
+2. At least a c3.2xlarge
+3. Install requirements/utilities
 
 ```
 sudo apt-get install htop screen mosh
@@ -33,11 +37,13 @@ sudo apt-get update
 sudo apt-get install oracle-java8-installer
 ```
 
+4. Upload the current benchmark directory
+
 ```
 scp -i /path/to/pem.pem -r bench/ ubuntu@<server-address>.compute.amazonaws.com:
 ```
 
-Optionally upload your `.screenrc`
+You can optionally upload your `.screenrc`
 
 ```
 scp -i /path/to/pem.pem ~/.screenrc ubuntu@<server-address>.compute.amazonaws.com:
@@ -45,10 +51,21 @@ scp -i /path/to/pem.pem ~/.screenrc ubuntu@<server-address>.compute.amazonaws.co
 
 ## From an AMI
 
+Boot the "FIX Benchmark" AMI.
+
 ## Running benchmarks
 
+1. Re-compile and upload the benchmarks jar:
 
+```
 ./gradlew benchmarks
-scp -i ~/Documents/RichardDesktop.pem fix-gateway-system-tests/build/libs/*-benchmarks.jar ubuntu@ec2-52-26-212-188.us-west-2.compute.amazonaws.com:bench/
+scp -i /path/to/pem.pem fix-gateway-system-tests/build/libs/*-benchmarks.jar ubuntu@<server-address>.compute.amazonaws.com:bench/
+```
 
-scp -i ~/Documents/RichardDesktop.pem ubuntu@ec2-52-26-212-188.us-west-2.compute.amazonaws.com:bench/dump.jfr .
+2. Run the benchmark on the EC2 image using the `./server` and `./client` scripts in screen.
+
+3. Pull down the flight recording to analyse locally.
+
+```
+scp -i /path/to/pem.pem ubuntu@<server-address>.compute.amazonaws.com:bench/dump.jfr .
+```
