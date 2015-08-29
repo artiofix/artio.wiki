@@ -34,8 +34,21 @@ sudo apt-get install oracle-java8-installer
 ```
 
 ```
-scp -i /path/to/pem.pem -r bench/ ubuntu@server-host.compute.amazonaws.com:
+scp -i /path/to/pem.pem -r bench/ ubuntu@<server-address>.compute.amazonaws.com:
+```
+
+Optionally upload your `.screenrc`
+
+```
+scp -i /path/to/pem.pem ~/.screenrc ubuntu@<server-address>.compute.amazonaws.com:
 ```
 
 ## From an AMI
 
+## Running benchmarks
+
+
+./gradlew benchmarks
+scp -i ~/Documents/RichardDesktop.pem fix-gateway-system-tests/build/libs/*-benchmarks.jar ubuntu@ec2-52-26-212-188.us-west-2.compute.amazonaws.com:bench/
+
+scp -i ~/Documents/RichardDesktop.pem ubuntu@ec2-52-26-212-188.us-west-2.compute.amazonaws.com:bench/dump.jfr .
