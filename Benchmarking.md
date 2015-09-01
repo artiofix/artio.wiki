@@ -10,17 +10,14 @@ In order to compile the benchmarks JAR run: `./gradlew benchmarks`
 java -jar ./fix-gateway-system-tests/build/libs/fix-gateway-system-tests-0.1-SNAPSHOT-benchmarks.jar StubDecoderBenchmark
 ```
 
-# Running Performance Tests
-
-Run the server:
-
-`java -cp ./fix-gateway-system-tests/build/libs/fix-gateway-system-tests-0.1-SNAPSHOT-benchmarks.jar uk.co.real_logic.gateway.system_benchmarks.FixBenchmarkServer`
-
-Run the benchmark client:
-
-`java -cp ./fix-gateway-system-tests/build/libs/fix-gateway-system-tests-0.1-SNAPSHOT-benchmarks.jar uk.co.real_logic.figateway.system_benchmarks.FixBenchmarkClient`
-
 # Benchmark Images on AWS
+
+In all the code snippets below we've set up environment variables to point to your ec2 host and key, ie:
+
+```
+export PEM=/path/to/pem-file.pem
+export EC2=ec2-<XX-XX-XX-XX>.us-west-2.compute.amazonaws.com
+```
 
 ## From Scratch
 
@@ -31,7 +28,7 @@ If you want to build an EC2 image from scratch,
 3. Install requirements/utilities
 
 ```
-sudo apt-get install htop screen mosh
+sudo apt-get install htop screen mosh sysbench
 sudo add-apt-repository ppa:webupd8team/java
 sudo apt-get update
 sudo apt-get install oracle-java8-installer
@@ -40,32 +37,31 @@ sudo apt-get install oracle-java8-installer
 4. Upload the current benchmark directory
 
 ```
-scp -i /path/to/pem.pem -r bench/ ubuntu@<server-address>.compute.amazonaws.com:
+scp -i $PEM -r bench/ ubuntu@$EC2:
 ```
 
 You can optionally upload your `.screenrc`
 
 ```
-scp -i /path/to/pem.pem ~/.screenrc ubuntu@<server-address>.compute.amazonaws.com:
+scp -i $PEM ~/.screenrc ubuntu@$EC2:
 ```
 
 ## From an AMI
 
-Boot the "FIX Benchmark" AMI.
+If you've got access to the AMI with a pre-built benchmarking instance, you can just boot the "FIX Benchmark 2" AMI. Remember to boot it on at least a C3.X2Large compute instance.
 
 ## Running benchmarks
 
 1. Re-compile and upload the benchmarks jar:
 
 ```
-./gradlew benchmarks
-scp -i /path/to/pem.pem fix-gateway-system-tests/build/libs/*-benchmarks.jar ubuntu@<server-address>.compute.amazonaws.com:bench/
+./bench/upload.sh
 ```
 
-2. Run the benchmark on the EC2 image using the `./server` and `./client` scripts in screen.
+2. Run the benchmark on the EC2 image using the `./server` and `./client` scripts in screen. You can mosh into the server with `./bench/mosh.sh`.
 
 3. Pull down the flight recording to analyse locally.
 
 ```
-scp -i /path/to/pem.pem ubuntu@<server-address>.compute.amazonaws.com:bench/dump.jfr .
+./bench/get_jfr.sh
 ```
