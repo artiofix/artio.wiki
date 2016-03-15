@@ -65,3 +65,20 @@ If you've got access to the AMI with a pre-built benchmarking instance, you can 
 ```
 ./bench/get_jfr.sh
 ```
+
+## Low Latency Tuning
+
+Lowest Latency performance can be achieved by getting the benchmark to run with a noop idle strategy (NB: this is a benchmark specific configuration).
+
+```
+-Dfix.benchmark.engine_idle=noop
+```
+
+Both throughput and sometimes latency can be improved by increasing TCP buffer sizes, these can be configured through the following properties.
+
+```
+-Dfix.core.receiver_buffer_size=1048576 \
+-Dfix.core.sender_socket_buffer_size=16777216 \
+-Dfix.core.receiver_socket_buffer_size=16777216
+```
+
