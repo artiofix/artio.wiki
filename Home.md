@@ -3,6 +3,7 @@ This is a resilient, High-Performance, FIX Gateway.
 ### For Users
 
 1. [Quick Start Guide](wiki/Quick-Start)
+1. [Key Concepts](wiki/Key-Concepts)
 1. [FIX Implementation Choices](wiki/FIX-Implementation-Choices)
 
 ### For Developers
