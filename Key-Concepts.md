@@ -2,7 +2,7 @@ This page explains the key concepts and components of the FIX Gateway and how th
 
 ## The Big Picture
 
-![Component Diagram](wiki/Component%20Interaction.png)
+![Component Diagram](Component%20Interaction.png)
 
 The FIX Gateway has two key components - Engine and Library. 
 
