@@ -19,3 +19,7 @@ You can implement a custom `SessionReplicationStrategy` in order to determine on
 ### How do I know what the leader of the cluster is?
 
 You can register an implementation of the `RoleHandler` interface on the FixEngine. This will receive callbacks when a node transitions to a leader, follower or candidate. A node that used to be the leader but which has been netsplit can believe that it is still the leader until it re-establishes contact with the rest of the cluster. So the node that is the leader is the one that has the most recent `onTransitionToLeader` callback invoked. Ordering is defined by the leadershipTerm. If you are communicating with an external system from several nodes (for example updating a virtual IP address that is pointing at the leader) then this ordering can be used to disambiguate out of order messages.
+
+### Do you make any assumptions about the hardware that you're running on?
+
+We don't checksum in flight messages, which means that any non-ECC memory is vulnerable to message corruption.
