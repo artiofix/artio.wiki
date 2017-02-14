@@ -27,9 +27,20 @@ If you want to build an EC2 image from scratch,
 2. At least a c3.2xlarge
 3. Install requirements/utilities
 
+If you're happy to benchmark without JMC:
+
 ```
 sudo apt-get update
 sudo apt-get install htop screen mosh sysbench default-jdk
+```
+
+If you want to use JMC:
+
+```
+sudo apt-get install htop screen mosh sysbench
+sudo add-apt-repository ppa:webupd8team/java
+sudo apt-get update
+sudo apt-get install oracle-java8-installer
 ```
 
 4. Upload the current benchmark directory
