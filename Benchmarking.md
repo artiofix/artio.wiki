@@ -28,10 +28,8 @@ If you want to build an EC2 image from scratch,
 3. Install requirements/utilities
 
 ```
-sudo add-apt-repository ppa:webupd8team/java
 sudo apt-get update
-sudo apt-get install htop screen mosh sysbench
-sudo apt-get install oracle-java8-installer
+sudo apt-get install htop screen mosh sysbench default-jdk
 ```
 
 4. Upload the current benchmark directory
