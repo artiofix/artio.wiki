@@ -46,7 +46,7 @@ scp -i $PEM ~/.screenrc ubuntu@$EC2:
 
 ## From an AMI
 
-If you've got access to the AMI with a pre-built benchmarking instance, you can just boot the "FIX Benchmark 2" AMI. Remember to boot it on at least a C3.X2Large compute instance.
+Having created the benchmark server, you might want to save it as an AMI in order to make re-using it easier.
 
 ## Running benchmarks
 
