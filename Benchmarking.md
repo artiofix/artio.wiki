@@ -35,7 +35,7 @@ sudo apt-get install htop screen mosh sysbench default-jdk
 4. Upload the current benchmark directory
 
 ```
-scp -i $PEM -r bench/ ubuntu@$EC2:
+scp -i $PEM -r bench/ ubuntu@$EC2:fix-gateway
 ```
 
 You can optionally upload your `.screenrc`
