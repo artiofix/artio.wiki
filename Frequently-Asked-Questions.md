@@ -2,6 +2,10 @@
 
 You can switch on debug logging by passing the following commandline parameter: `-Dfix.core.debug=true`. Different types of debug logging can be enabled through different tags. The available options are in the `LogTag` class.
 
+### How can I inspect the FIX Engine's archive of messages and find messages that I'm looking for?
+
+You can create a `FixArchiveScanner` and use it to scan over the archive of FIX messages. This will call a `FixMessageConsumer` for each message that it encounters. The messages can be filtered using the `FixMessagePredicate` interface and some built-in filters are provided by the `FixMessagePredicates` class.
+
 ### You control the Aeron client in the , so how do I alter its configuration options?
 
 If you want to configure the channel through which the Library and Engine talk to each other then you can set the `aeronChannel` configuration property, if you want more detailed configuration then both the Library and Engine have an `aeronContext` configuration property.
