@@ -1,4 +1,4 @@
-_The FIX Gateway can configure a tradeoff between CPU usage and throughput + latency through different thread configuration_
+_The FIX Gateway can tradeoff CPU utilisation for throughput + latency by different thread configurations_
 
 The FIX Gateway uses an Agent based design and depends on Aeron which is a similar design. Agents execute on single threads and asynchronously react and respond to events. The Gateway controls its use of threads through two abstractions: a **Scheduler** and various **IdleStrategy** implementations. A scheduler determines how Agents are allocated to threads.
 
