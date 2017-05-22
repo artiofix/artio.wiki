@@ -17,4 +17,4 @@ The Engine process has its scheduler configured through the `EngineConfiguration
 
 # IdleStrategy
 
-Details and examples of use for the `IdleStrategy can be found in the Aeron and Agrona projects.
+Details and examples of use for the `IdleStrategy` can be found in the Aeron and Agrona projects.
