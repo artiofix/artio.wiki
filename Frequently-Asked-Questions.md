@@ -1,6 +1,6 @@
 ### How do I easily see the internal messages and debug things?
 
-You can switch on debug logging by passing the following commandline parameter: `-Dfix.core.debug=true`
+You can switch on debug logging by passing the following commandline parameter: `-Dfix.core.debug=true`. Different types of debug logging can be enabled through different tags. The available options are in the `LogTag` class.
 
 ### You control the Aeron client in the , so how do I alter its configuration options?
 
