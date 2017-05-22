@@ -7,7 +7,7 @@ The FIX Gateway uses an Agent based design and depends on Aeron which is a simil
 The Engine process has its scheduler configured through the `EngineConfiguration.scheduler` option. There are three different `EngineScheduler` implementations that ship with the Gateway, but you can implement your own, see the `EngineScheduler` interface for implementation notes.
 
 * `DefaultEngineScheduler` - Use when you want lowest latency and highest throughput. This uses a separate thread for each of the Framer, Archiver, Monitoring agents and the Aeron Client conductor.
-* `LowResourceEngineScheduler` - Use when you want to minimise the amount of CPU used. This combines the Framer, Archiver, Monitoring and Aeron Client Conductor Agents onto a single thread.
+* `LowResourceEngineScheduler` - Use when you want to minimise the amount of CPU used. This combines the Framer, Archiver, Monitoring and Aeron Client Conductor Agents onto a single thread. This can also, optionally, combine a MediaDriver in INVOKER threading mode onto the same thread.
 * `LockStepFramerEngineScheduler` - Use when you want to write a deterministic test of the Framer that controls the rate of its operations. This lets the Archiver, Monitoring Agent and Aeron Client Conductor agents run on their own threads, but lets you control the way that the Framer is polled.
 
 # LibraryScheduler
