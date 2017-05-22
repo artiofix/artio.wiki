@@ -6,6 +6,7 @@ This is a resilient, High-Performance, FIX Gateway.
 1. [Key Concepts](wiki/Key-Concepts)
 1. [FIX Implementation Choices](wiki/FIX-Implementation-Choices)
 1. [Frequently Asked Questions](wiki/Frequently-Asked-Questions)
+1. [Threading Model](wiki/Threading-Model)
 
 ### For Developers
 
