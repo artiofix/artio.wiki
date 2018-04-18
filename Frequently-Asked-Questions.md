@@ -4,7 +4,9 @@ You can switch on debug logging by passing the following commandline parameter: 
 
 ### How can I inspect the FIX Engine's archive of messages and find messages that I'm looking for?
 
-You can create a `FixArchiveScanner` and use it to scan over the archive of FIX messages. This will call a `FixMessageConsumer` for each message that it encounters. The messages can be filtered using the `FixMessagePredicate` interface and some built-in filters are provided by the `FixMessagePredicates` class.
+If you're looking for an admin tool then check out the `uk.co.real_logic.artio.engine.logger.FixArchivePrinter` which provides a variety of options for printing out FIX messages that have been logged.
+
+If you want a programmatic approach that you can integrate into your own tooling, you can create a `uk.co.real_logic.artio.engine.logger.FixArchiveScanner` and use it to scan over the archive of FIX messages. This will call a `FixMessageConsumer` for each message that it encounters. The messages can be filtered using the `FixMessagePredicate` interface and some built-in filters are provided by the `FixMessagePredicates` class.
 
 ### You control the Aeron client in the , so how do I alter its configuration options?
 
