@@ -33,3 +33,7 @@ We don't checksum in flight messages, which means that any non-ECC memory is vul
 ### How do I generate custom FIX protocols to use with the Gateway?
 
 The gateway ships with `uk.co.real_logic.fix_gateway.dictionary.CodecGenerationTool` which generates codecs in the appropriate style for use with the FIX Gateway. By default the gateway depends upon a minimal FIX protocol that just includes the session codecs. If practice you want to exclude these session codecs from the build in order to use a real FIX protocol that a venue has provided, in order to do this simply exclude the project `fix-gateway-session-codecs` from your dependency graph. An example of this can be seen in the [FIX Integration](https://github.com/real-logic/fix-integration) project that generates full FIX 4.2 and 4.4 codecs for the purpose of integration testing.
+
+### How can I customise the session replay functionality?
+
+The `EngineConfiguration` has a `gapfillOnReplayMessageTypes()` configuration option that allows you to specific a set of message types that will be gap filled in a replay scenario. By default we only gapfill the admin messages listed in the FIX specification, and replay everything else.
