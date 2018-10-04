@@ -13,7 +13,6 @@ This is a resilient, High-Performance, FIX Gateway.
 1. [Architecture](wiki/Architecture)
 1. [Logging Module](wiki/Logging-Module)
 1. [Benchmarking](wiki/Benchmarking)
-1. [The Raft Implementation](wiki/The-Raft-Consensus-Implementation)
 
 ### About the Project Developers
 
