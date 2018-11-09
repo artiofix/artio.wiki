@@ -1,4 +1,4 @@
-This is a resilient, High-Performance, FIX Gateway.
+This is a high-performance FIX Gateway.
 
 ### For Users
 
