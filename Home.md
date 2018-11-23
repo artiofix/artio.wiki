@@ -17,5 +17,4 @@ This is a high-performance FIX Gateway.
 
 ### About the Project Developers
 
-1. [Project Charter](wiki/Project-Charter)
 1. [Reference Implementation](wiki/Reference-Information)
