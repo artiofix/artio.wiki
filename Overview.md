@@ -18,7 +18,7 @@ If the Engine and Library processes are sitting on the same machine then you can
 
 ## Diving into the Engine
 
-
+![Artio Engine Diagram](Artio%20Engine%20Diagram.png)
 
 ## Diving into the Library
 
