@@ -14,4 +14,11 @@ Communications between the Engine and Library go over Aeron. Aeron has a separat
 
 A media driver also needs to run in order to run the Engine or Library. Normally you should run a single media driver per machine. So if you've got multiple processes on the same machine they can share a single media driver, but if you want to have an Engine on one machine and a Library on another then you need two media drivers - one for each machine.
 
-If the Engine and Library processes are sitting on the same machine then you can use Aeron's IPC transport to communicate between them, if you're going over different machines then you can use UDP. This is configured through the `aeronChannel` configuration option.
+If the Engine and Library processes are sitting on the same machine then you can use Aeron's IPC transport to communicate between them, if you're going over different machines then you can use UDP. This is configured through the `aeronChannel` configuration option. You need to an `AeronArchiver` on the Engine's machine as well as this is used for archiving, this can be most easily be achieved using Aeron's `ArchivingMediaDriver`.
+
+## Diving into the Engine
+
+
+
+## Diving into the Library
+
