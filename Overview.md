@@ -16,24 +16,25 @@ A media driver also needs to run in order to run the Engine or Library. Normally
 
 If the Engine and Library processes are sitting on the same machine then you can use Aeron's IPC transport to communicate between them, if you're going over different machines then you can use UDP. This is configured through the `aeronChannel` configuration option. You need to an `AeronArchiver` on the Engine's machine as well as this is used for archiving, this can be most easily be achieved using Aeron's `ArchivingMediaDriver`.
 
+Artio maintains a single inbound (Engine to Library) Aeron stream and a single outbound (Library to Engine) stream. There is a single Aeron Session for inbound writes from the engine and a single Aeron Session per library for outbound writes. Each of these Aeron Sessions multiplexes over multiple FIX Sessions. There is a separate Replay Stream between the Replayer and the Framer.
+
 ## Diving into the Engine
 
 ![Artio Engine Diagram](Artio%20Engine%20Diagram.png)
 
-Framer is single threaded
-Writes onto Aeron - single inbound stream and single outbound stream
-Inbound all Sessions on one Session
-TODO: update diagram - add replay stream + agent.
-Multiple FIX Sessions per Framer
+The Artio Engine has several agents, each of which are single threaded
+ * *Framer* - Responsible for initiating and accepting TCP connections. Framing messages received inbound by TCP and putting them onto an Aeron stream. Sending framed messages sent outbound into a TCP connection.
+ * *Indexer* - reads the inbound and outbound messages and writes out an index of those messages that is used during message replay.
+ * *Replayer* - replays the messages based upon FIX `ResendRequest` messages.
+
+There are multiple FIX Sessions per Engine.
 
 ## Diving into the Library
-Outbound each Library has it's own Session
-Single threaded
-Multiple FIX Sessions per Library
-Use multiple libraries if you want multiple threads
+
+Libraries are much simpler than Engines. They don't hold any persistent state and mostly just managed FIX Session protocol instances and send and receive messages to an Engine. Your application will mostly interact with Artio Libraries in terms of code.
+
+Each Library can manage multiple Sessions and should only be used on a single thread. Each of the Session objects should also only be used on that same thread. If you want to multi-thread your application's interaction with FIX then you should use multiple library instances.
 
 ## Session Ownership
 
-Ref session documentation
-Each Session is owned by one Library (or the Engine)
-Release/Acquire mechanism
+The [Session Management](Session-Management) page contains more information about FIX sessions and how they map to Artio. Each Session is owned by either a Library or an Engine. Its owner controls how it is polled and manages its state. The Library object has methods to control ownership. If you want to try to acquire a FIX Session from an Engine then you can request it. If you want to hand ownership of a Session over to an Engine then you should release it.
