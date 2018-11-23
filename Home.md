@@ -2,7 +2,7 @@ Artio is a high-performance FIX Gateway.
 
 ### For Users
 
-1. [Overview](wiki/Overview)
+1. [Overview](wiki/Overview) (best place to start!)
 1. [Codecs](wiki/Codecs)
 1. [Session Management](wiki/Session-Management)
 1. [API Design](wiki/Api-Design)
