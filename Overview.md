@@ -20,5 +20,20 @@ If the Engine and Library processes are sitting on the same machine then you can
 
 ![Artio Engine Diagram](Artio%20Engine%20Diagram.png)
 
-## Diving into the Library
+Framer is single threaded
+Writes onto Aeron - single inbound stream and single outbound stream
+Inbound all Sessions on one Session
+TODO: update diagram - add replay stream + agent.
+Multiple FIX Sessions per Framer
 
+## Diving into the Library
+Outbound each Library has it's own Session
+Single threaded
+Multiple FIX Sessions per Library
+Use multiple libraries if you want multiple threads
+
+## Session Ownership
+
+Ref session documentation
+Each Session is owned by one Library (or the Engine)
+Release/Acquire mechanism
