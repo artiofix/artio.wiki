@@ -3,6 +3,7 @@ This is a high-performance FIX Gateway.
 ### For Users
 
 1. [Quick Start Guide](wiki/Quick-Start)
+1. [Project Goals](wiki/Project-Goals
 1. [Key Concepts](wiki/Key-Concepts)
 1. [Session Management](wiki/Session-Management)
 1. [FIX Implementation Choices](wiki/FIX-Implementation-Choices)
