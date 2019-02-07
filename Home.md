@@ -7,7 +7,7 @@ Artio is a high-performance FIX Gateway.
 1. [Session Management](wiki/Session-Management)
 1. [API Design](wiki/Api-Design)
 1. [Replays](wiki/Replays)
-1. [Performance and Fairness](wiki/Performance)
+1. [Performance and Fairness](wiki/Performance-and-Fairness)
 1. [Operational Concerns](wiki/Operational-Concerns)
 1. [Threading Model](wiki/Threading-Model)
 1. [FIX Implementation Choices](wiki/FIX-Implementation-Choices)
