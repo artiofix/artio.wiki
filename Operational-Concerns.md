@@ -22,11 +22,22 @@ Sent message sequence number - `10006` - this is the last sent msgSeqNum for a g
 
 Received message sequence number - `10007` - this is the last received msgSeqNum for a given FIX session.
 
-# Directory structure and FIX index files vs Aeron Archive log files
+# Directory structure
 
+Artio stores persistent state using both the Aeron Archiver and its own files.
 
+The Aeron Archiver is used for a persistent log of messages that are exchanged between `FixEngine` and `FixLibrary`. Please refer to the Aeron Archiver documentation for how to read these files.
 
-# How to backup & manage files
+All of Artio's persistent state is held by the `FixEngine` and stored in files in a directory configured set by `EngineConfiguration.logFileDir()`.
 
-# How to debug the system
+## Session Information
 
+FIX Sessions are assigned surrogate session ids given their unique company ids. The mapping between these surrogate session ids and company ids is stored in `session_id_buffer`. This state must persist between restarts if you want to use sequence numbers that persist over restarts.
+
+## Sequence Numbers
+
+Artio's Sequence Number Index persists the mapping between Session Ids and the last associated sequence number for that session. These are stored in two files called: `sequence_numbers_received` and `sequence_numbers_sent`.
+
+## Replay Positions
+
+Artio keeps track of a mapping between the Aeron stream position and the FIX message sequence numbers so that it can replay messages correctly. Files of the form replay-index-<fixSessionId>-<streamId> record that mapping. Here the stream-id is the Aeron Stream Id and the fixSessionId is the surrogate key assigned to each FIX session. The last position at which replays were index up to is record in the replay-positions-<streamId>. These files only need to be persisted over restarts if persistent sequence numbers are used or if a catchup replay from a previous sequence index is to be requested.
