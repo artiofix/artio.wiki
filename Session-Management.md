@@ -10,7 +10,7 @@ Each FIX session has a corresponding `uk.co.real_logic.artio.session.Session` ob
 
 Here is an example snippet of code for initiating a connection numbered comments are referenced from the explanation below.
 
-```
+```java
 // (1)
 final SessionConfiguration sessionConfig = SessionConfiguration.builder()
     .address("localhost", 9999)
