@@ -5,7 +5,7 @@ If you want to use the encoders and decoders from Artio in order to parse or gen
 ### Commandline Example
 
 ```
-java -cp "fix-gateway-samples/build/libs/artio-samples.jar-${ARTIO-VERSION}-all.jar" \
+java -cp "artio-codecs/build/libs/artio-codecs-${ARTIO-VERSION}.jar" \
 uk.co.real_logic.artio.dictionary.CodecGenerationTool  \
 /path/to/generated-src/directory \ 
 src/main/resources/your_fix_dictionary_file.xml
