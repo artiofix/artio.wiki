@@ -113,3 +113,11 @@ In order to validate a FIX message that you have received and parsed, call `vali
 ### Resets
 
 If you've received a message and plan to parse another message then you should call `reset()` on the decoder to ensure that no fields that were set from the previous message are still in use.
+
+## Flyweighting Decoders
+
+Flyweight decoders are an alternative set of codecs that can offer a performance improvement at the expense of a more complicated programming model. They are useful when you have messages that you don't need to read all of the fields out of. They avoid copying out and decoding fields until the accessor method for the respective field is called on the codec. So they allow you to avoid decoding or copying field values for fields that aren't needed when processing a message. This means that the flyweight codecs are only valid when the underlying buffer that they decoded has not been updated, re-used or re-written over.
+
+You can set the Java system property of `fix.codecs.flyweight` (eg: `-Dfix.codecs.flyweight=true`) when running the `CodecGenerationTool` in order to generate the flyweighting codecs. These will be generated in the `uk.co.real_logic.artio.decoder_flyweight` package. The external API maintains symmetry with that of the normal codecs, but different classes are generated because the programming model is different: copying vs flyweighting.
+
+When you set this flag the normal codecs are still generated and used by the Gateway's session logic. This allows applications to have a mixed usage model. In other words to use the normal, easier to use, codecs in most places and flyweighted codecs on their application critical path.
