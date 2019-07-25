@@ -23,4 +23,4 @@ Once a FIX connection has gone into a slow consumer state then there are two res
 1. We continue to send messages to that FIX connection as fast as is possible and they eventually catchup with  Artio's Aeron stream and become a normal FIX connection.
 2. The counter party's performance limitations stop us from writing messages fast enough to the FIX connection and they fall further behind.
 
-The point at which they get disconnected is calculated from Artio's internal mechanics. Artio's `Framer`, that sends the TCP messages, is subscribed to an Aeron stream that it is receiving from messages from a `FixLibrary`. Any slow consumer Sessions are being processed on a second subscription object. Once the slow consumer falls 2 Aeron term lengths behind the position at which the `FixLibrary` is sending messages then it is disconnected.
+The point at which they get disconnected is when there is over `EngineConfiguration.senderMaxBytesInBuffer()` bytes in the internal Aeron stream that are behind the TCP stream.
