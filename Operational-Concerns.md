@@ -41,3 +41,11 @@ Artio's Sequence Number Index persists the mapping between Session Ids and the l
 ## Replay Positions
 
 Artio keeps track of a mapping between the Aeron stream position and the FIX message sequence numbers so that it can replay messages correctly. Files of the form replay-index-<fixSessionId>-<streamId> record that mapping. Here the stream-id is the Aeron Stream Id and the fixSessionId is the surrogate key assigned to each FIX session. The last position at which replays were index up to is record in the replay-positions-<streamId>. These files only need to be persisted over restarts if persistent sequence numbers are used or if a catchup replay from a previous sequence index is to be requested.
+
+# Multiple Engine Instances with the same Media Driver
+
+It is possible to run multiple Artio Engine instances with the same Aeron Media Driver if you wish to reduce the number of cores that you're using. In order to achieve this, however, you need to ensure that the Engine instances don't have a clash in terms of their stream configuration. There are two ways to achieve this.
+
+1. Use different Aeron stream ids. This is the preferred solution when using the IPC channel to communicate between  `FixEngine` and `FixLibrary` instances, which most users do. In order to achieve this, you need to set `LibraryConfiguration.inboundLibraryStream()` and `LibraryConfiguration.outboundLibraryStream()` on the `FixLibrary` instances and 
+`EngineConfiguration.inboundLibraryStream()`, `EngineConfiguration.outboundLibraryStream()` `EngineConfiguration.outboundReplayStream()`, `EngineConfiguration.archiveReplayStream()` for the `FixEngine`. It doesn't really matter what numbers you set those stream ids to - as long as they don't clash with another `FixEngine` instance.
+1. Put the engines on different Aeron channels. Specify `EngineConfiguration.libraryAeronChannel()` when configuring the `FixEngine` and `LibraryConfiguration.libraryAeronChannels()` when configuring the `FixLibrary`. This is useful when you're running `FixLibrary` instances on different machines.
