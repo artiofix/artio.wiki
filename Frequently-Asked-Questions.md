@@ -27,3 +27,7 @@ The gateway ships with `uk.co.real_logic.fix_gateway.dictionary.CodecGenerationT
 ### How can I customise the session replay functionality?
 
 The `EngineConfiguration` has a `gapfillOnReplayMessageTypes()` configuration option that allows you to specific a set of message types that will be gap filled in a replay scenario. By default we only gapfill the admin messages listed in the FIX specification, and replay everything else.
+
+### Why are the password field values listed as `***` when I receive a message and how do I get the values?
+
+Artio cleans passwords out of FIX messages that are received as an Acceptor and replaces them with the value `***` in order to avoid them being logged into the archive of FIX messages and leave passwords in plaintext on disk. The actual password field values received are handed over to the `AuthenticationStrategy` that you provide to the `FixEngine` when configuring it, so you should implement that in order to validate passwords and update them in response to a UserRequest message.
