@@ -47,10 +47,6 @@ task generateCodecs(type: JavaExec) {
 }
 ```
 
-## Excluding Existing Artio Session Codecs
-
-Artio's core is compiled against a minimal set of FIX codecs that are placed into the `artio-session-codecs` and `artio-session-fixt-codecs` projects. Once you've generated the correct set of FIX codecs from your FIX XML dictionary then you should exclude the default ones that are shipped with Artio - you don't want them both on your classpath at the same time.
-
 ### Gradle
 
 In gradle you can use a configurations based exclude - this should be placed in the same scope as the dependencies section that uses artio.
