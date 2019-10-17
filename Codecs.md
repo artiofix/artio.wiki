@@ -47,39 +47,6 @@ task generateCodecs(type: JavaExec) {
 }
 ```
 
-### Gradle
-
-In gradle you can use a configurations based exclude - this should be placed in the same scope as the dependencies section that uses artio.
-
-```
-configurations.all {
-    exclude module: 'artio-session-codecs'
-    exclude module: 'artio-session-fixt-codecs'
-}
-```
-
-### Maven
-
-In maven you should add the exclusion to your dependency block:
-
-```
-<dependency>
-    <groupId>uk.co.real-logic</groupId>
-    <artifactId>artio-core</artifactId>
-    <version>LATEST_ARTIO_VERSION</version>
-    <exclusions>
-        <exclusion>
-            <groupId>uk.co.real-logic</groupId>
-            <artifactId>artio-session-codecs</artifactId>
-        </exclusion>
-        <exclusion>
-            <groupId>uk.co.real-logic</groupId>
-            <artifactId>artio-session-fixt-codecs</artifactId>
-        </exclusion>
-    </exclusions>
-</dependency>
-```
-
 ## Codec Usage
 
 The generated Codecs are objects that are designed to be re-used over multiple messages in order to minimise the amount of garbage generated during steady-state usage.
