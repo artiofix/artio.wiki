@@ -14,6 +14,7 @@ Artio is a high-performance FIX Gateway.
 1. [Frequently Asked Questions](wiki/Frequently-Asked-Questions)
 1. [Supporting Multiple FIX versions](wiki/Multiple-FIX-Versions)
 1. [Uploading to Internal Maven Repositories](wiki/Internal-Maven-Repositories)
+1. [Session MetaData](wiki/Session-MetaData)
 
 ### For Developers
 
