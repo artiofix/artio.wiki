@@ -50,6 +50,15 @@ In order to request a given Session in that callback you should invoke the `FixL
 
 Sessions can be managed by both the `FixEngine` and the `FixLibrary` instances. So during the period when your session has been accepted by the `FixEngine` but not acquired by any `FixLibrary` then heartbeats, gapfills, resend requests, etc. will all be processed.
 
+## Offline Sessions
+
+The `FixLibrary.requestSession` method can also be used to request sessions that are offline (not currently connected but previously connected). This enables several functions:
+ * Querying the state of the session, eg: last sent and received sequence numbers, `lastSequenceResetTime()` and `lastLogonTime()`.
+ * Query previously received messages from a counter-party.
+ * "Send" new messages. In the case of an offline session these aren't immediately sent but indexed and archived. The next time the FIX session reconnects and sequence numbers aren't reset then these messages will be received by the counter-party via FIX's usual resend request mechanism.
+
+If a FIX session reconnects whilst it a library owns an offline `Session` then this same `Session` object owns the FIX session and that session receives the Logon message and can be active.
+
 ## Releasing Sessions
 
 If you wish to rebalance a `Session` between multiple `FixLibrary` instances you can hand its management back over to the `FixEngine` using the `FixLibrary.releaseToGateway` method, this returns a `Reply` object to indicate the success of the operation.
