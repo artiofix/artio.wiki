@@ -1,4 +1,4 @@
-Artio is a high-performance FIX Gateway.
+Artio is a high-performance FIX and iLink 3 Gateway.
 
 ### For Users
 
