@@ -132,12 +132,36 @@ A few application messages include variable length fields or repeating groups, f
 
 You should try to reuse the SBE encoders where possible in order to minimise allocation, rather than allocate them everytime a `tryClaim` call is made. The example above only allocates the flyweight in order to make the documentation easier to read.
 
-## Receiving messages
+## Handling Messages
 
-## Handling NotApplied messages.
+Your application should implement the `ILink3SessionHandler` in order to receive callbacks for different types of message. Any application / Business level messages will be passed to your application through the `onBusinessMessage` callback. Artio itself will handle the Session level messages. Here is an example implementation that just prints out business reject messages and shows you how to determine message type and wrap the decoders.
+
+```
+private final BusinessReject521Decoder businessReject = new BusinessReject521Decoder();
+
+public void onBusinessMessage(
+    final int templateId,
+    final DirectBuffer buffer,
+    final int offset,
+    final int blockLength,
+    final int version,
+    final boolean possRetrans)
+{
+    switch (templateId)
+    {
+        case BusinessReject521Decoder.TEMPLATE_ID:
+        {
+            businessReject.wrap(buffer, offset, blockLength, version);
+            System.out.println("Received: " + businessReject.toString());
+            break;
+        }
+    }
+ }
+```
+
+When the exchange detects a gap in the sequence it will send you a NotApplied message. This is a session level message but really requires an application level decision - whether you should simply gapfill by sending a Sequence message in response or whether you should replay the missing messages. This can be handled in the `onNotApplied` callback by calling either the `gapfill()` or `retransmit()` methods of it's `NotAppliedResponse` parameter.
 
 ## Artio implementation differences compared to FIX
 
-No Acceptor.
-Engine never owns sessions, they disconnect on library timeout.
-Additional slow consumer handling removed. As it's mostly of interest to acceptor based use cases. We just disconnect slow connections.
+Artio's iLink3 implementation is much more simplified than its FIX implementation. Firstly there is no Acceptor/Sell/Server implementation - iLink3 is Initiator/Buy/client side only. The normal FIX implementation has a complex ownership model whereby the Engine can take over management of sessions, this hasn't been replicated with iLink3. If a `FixLibrary` is closed or times out then any iLink3 sessions they own are disconnected.
+Finally the slow consumer support within Artio has been removed. It's approach is mostly of interest to Acceptor based use cases and there aren't any within iLink3.
