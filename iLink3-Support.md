@@ -10,6 +10,8 @@ iLink3 is an order entry protocol that Artio supports. Just in the same way that
 
 The currently Artio implementation has been tested with iLink3 UAT system for BrokerTec. Once CME releases AutoCert+ for BrokerTec iLink3 then session level conformance scenarios will be tested as well.
 
+Artio does not currently implement the fault tolerance system for iLink3. Though sponsorship of this feature is welcomed.
+
 # Implementing iLink with Artio
 
 ## Setup your project
@@ -165,3 +167,4 @@ When the exchange detects a gap in the sequence it will send you a NotApplied me
 
 Artio's iLink3 implementation is much more simplified than its FIX implementation. Firstly there is no Acceptor/Sell/Server implementation - iLink3 is Initiator/Buy/client side only. The normal FIX implementation has a complex ownership model whereby the Engine can take over management of sessions, this hasn't been replicated with iLink3. If a `FixLibrary` is closed or times out then any iLink3 sessions they own are disconnected.
 Finally the slow consumer support within Artio has been removed. It's approach is mostly of interest to Acceptor based use cases and there aren't any within iLink3.
+
