@@ -10,6 +10,8 @@ When Artio detects a cancel on disconnect scenario has occurred it will invoke a
 
 In order to use the Cancel on Disconnect callback then your FIX Dictionary. Needs to support the CancelOnDisconnectType (35002) tag and the COD Timeout Window tag.
 
+The cancel on disconnect fields will be echoed back in the corresponding acceptor logon message.
+
 ## Configuration
 
 Configuration of the Cancel on Disconnect usage is provided on a per session basis in the Logon message. Sessions can configure under what scenarios cancel on disconnect occurs and what the timeout of the cancellation is.
@@ -27,4 +29,4 @@ In order to enable COD functionality, users must include the tag CancelOnDisconn
 3 - **Cancel on disconnect and logout**. When users want their orders to be cancelled upon either a hard disconnection or an intentional logout, tag CancelOnDisconnectType (35002) must be assigned with value 35002=3. In this case, if by any means the session is terminated, the system will automatically try to invoke your callback.
 
 ## COD Timeout Window
-The COD functionality was designed to provide a timeout window that allows the user to reconnect before the orders are cancelled. The value, in milliseconds, must be set in the Logon message using tag CODTimeoutWindow (35003). The countdown is started as soon as the loss of connectivity is detected. If this tag is not provided, it’s assumed 35003=0. The data type of this tag is an `int`. The maximum allowed value is 60000ms.
+The COD functionality was designed to provide a timeout window that allows the user to reconnect before the orders are cancelled. The value, in milliseconds, must be set in the Logon message using tag CODTimeoutWindow (35003). The countdown is started as soon as the loss of connectivity is detected. If this tag is not provided, it’s assumed 35003=0. The data type of this tag is an `int`. The maximum allowed value is 60000ms. If a value over 60000 is provided then the limit is echo'd back to the client in the corresponding acceptor logon message.
