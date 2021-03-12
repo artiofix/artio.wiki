@@ -16,6 +16,7 @@ Artio is a high-performance FIX and iLink 3 Gateway.
 1. [Uploading to Internal Maven Repositories](wiki/Internal-Maven-Repositories)
 1. [Session MetaData](wiki/Session-MetaData)
 1. [iLink3 Support](wiki/ilink3-support)
+1. [Cancel On Disconnect Notification](wiki/Cancel-On-Disconnect-Notification)
 
 ### For Developers
 
