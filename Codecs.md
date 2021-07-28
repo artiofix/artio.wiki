@@ -46,6 +46,9 @@ task generateCodecs(type: JavaExec) {
     outputs.dir '/path/to/generated-src/directory'
 }
 ```
+### Programmatic Usage
+
+It might be the case that you wish to generate codecs from existing JVM code, for example integrating into a wider tool pipeline that isn't just a FIX engine. In this case it is recommended to use the `uk.co.real_logic.artio.dictionary.generation.CodecGenerator` class and provide an instance of a `uk.co.real_logic.artio.dictionary.generation.CodecConfiguration` that can be used to configure the codec generation. This is generally an advanced option and simply integrating into build tools is the normal way to generate Artio codecs.
 
 ## Codec Usage
 
