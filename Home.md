@@ -25,7 +25,4 @@ If you're interested in the overall Design Principles for development then take 
 1. [Architecture](wiki/Architecture)
 1. [Logging Module](wiki/Logging-Module)
 1. [Benchmarking](wiki/Benchmarking)
-
-### About the Project Developers
-
 1. [Reference Implementation](wiki/Reference-Information)
