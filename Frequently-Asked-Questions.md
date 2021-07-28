@@ -1,6 +1,6 @@
 ### How do I easily see the internal messages and debug things?
 
-You can switch on debug logging by passing the following commandline parameter: `-Dfix.core.debug=true`. Different types of debug logging can be enabled through different tags. The available options are in the `LogTag` class.
+See [The logging page](https://github.com/real-logic/artio/wiki/Operational-Concerns#logging)
 
 ### How can I inspect the FIX Engine's archive of messages and find messages that I'm looking for?
 
