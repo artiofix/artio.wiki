@@ -1,3 +1,25 @@
+# Logging
+
+## What can be Logged
+
+You can switch on debug logging by passing the following commandline parameter: `-Dfix.core.debug=true`. Different types of debug logging can be enabled by providing a comma separated list of different tags. The available options are in the `uk.co.real_logic.artio.LogTag` class. For example if you want to enable logging for fix messages, closing and state cleanup and nothing internal you can use:
+
+`-Dfix.core.debug=FIX_MESSAGE,CLOSE,STATE_CLEANUP`
+
+It is possible to filter the type of fix messages logged using the `fix.core.debug.msg_types` property. This takes a comma separated list of FIX message types, so for example to log new order single and execution reports messages you could use:
+
+`-Dfix.core.debug=FIX_MESSAGE -Dfix.core.debug.msg_types=D,8`
+
+There are some caveats to how this message type filter applies. Anything logged through the FIX_MESSAGE_FLOW log tag is covered and all FIX_MESSAGE tags, apart from situations where the body length is invalid are also filtered.
+
+You can filter which threads in your system are logged using the `fix.core.debug.thread` property.
+
+## Where can it be logged
+
+By default the debug logger prints to your process' standard out. You can set the `fix.core.debug.file` property to print this output to a file alternatively.
+
+You may wish to integrate Artio's debug logger with some other external logging system like slf4j or log4j in order to do this you need to extend the service provider class `uk.co.real_logic.artio.AbstractDebugAppender`. This is loaded through Java's `ServiceLoader.load` mechanism - See [the service loader javadoc](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/ServiceLoader.html) for details.
+
 # Monitoring and Statistical Counters
 
 In order to monitor the progress of Artio in production it's helpful to be aware of a number of counters that are exported from the Artio system. These are exposed via [Aeron's well documented counter mechanism](https://github.com/real-logic/aeron/wiki/Monitoring-and-Debugging). Generally these counters measure failure events. Each class of counter has a type ID associated with it and documented below:
