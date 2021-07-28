@@ -62,6 +62,10 @@ task generateCodecs(type: JavaExec) {
 }
 ```
 
+### Programmatic Usage
+
+It might be the case that you wish to generate codecs from existing JVM code, for example integrating into a wider tool pipeline that isn't just a FIX engine. In this case it is recommended to use the `uk.co.real_logic.artio.dictionary.generation.CodecGenerator` class and provide an instance of a `uk.co.real_logic.artio.dictionary.generation.CodecConfiguration` that can be used to configure the codec generation.
+
 ## Initiating a Session.
 
 In order to specify which fix dictionary version is used for a given session you should set the `fixDictionary` property of the `SessionConfiguration` used to initiate the connection with the `FixDictionaryImpl` class for that version. For example the following code would set use the dictionary generated into `uk.co.real_logic.artio.fixt`.
