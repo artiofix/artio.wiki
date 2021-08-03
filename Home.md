@@ -1,6 +1,6 @@
-Artio is a high-performance FIX and iLink 3 Gateway.
+Artio is a high-performance FIX and FIXP Gateway.
 
-### For Users
+### For FIX Users
 
 1. [Overview](wiki/Overview) (best place to start!)
 1. [Codecs](wiki/Codecs)
@@ -15,8 +15,13 @@ Artio is a high-performance FIX and iLink 3 Gateway.
 1. [Supporting Multiple FIX versions](wiki/Multiple-FIX-Versions)
 1. [Uploading to Internal Maven Repositories](wiki/Internal-Maven-Repositories)
 1. [Session MetaData](wiki/Session-MetaData)
-1. [iLink3 Support](wiki/ilink3-support)
 1. [Cancel On Disconnect Notification](wiki/Cancel-On-Disconnect-Notification)
+
+### For FIXP Users
+
+1. [FIXP Support](wiki/fixp-support)
+1. [iLink3 Support](wiki/ilink3-support)
+1. [BinaryEntryPoint Support](wiki/binary-entrypoint-support)
 
 ### For Developers
 
