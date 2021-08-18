@@ -6,13 +6,27 @@ Artio supports two different FIXP Protocols: iLink3 and Binary EntryPoint. Most 
 
 # Differences between protocols
 
-# Artio Protocol Support
+### Sequence Numbers
+iLink3 maintains explicit sequence numbers in each message, whilst Binary EntryPoint has implicit sequence numbers. Binary EntryPoint sequences are checked when establish and sequence messages are exchanged.
 
-| Feature            | iLink3   | Binary EntryPoint |
-| ------------------ | -------- | ----------------- |
-| Initiator / Client | Yes      | No                |
-| Acceptor / Server  | No       | Yes               |
+### Session identification
+iLink3 uses a "UUID" to unique identify connections. The UUID used is a timestamp at the time of connection. Artio considers sessions with the same primary host, and port and "access key id" to be the same logical session and continues the sequence numbers if required. Sequence numbers and session continuity are maintained whether the connection is made to the primary or the backup host.
 
+Binary EntryPoint has an explicit session id allocated to a session, which Artio uses to treat reconnections as the same logical session. Binary EntryPoint provides a "session version id" whose incrementing is controlled by the client in order to identify different sequences of sequence numbers within the same logical session, similar to Artio's internal sequence index concept.
+
+# Feature Support
+
+Artio has a number of features that it supports for FIX protocols that it doesn't support for FIXP currently. These are CatchupReplays, Engine managed sessions, Explicitly releasing sessions from a library to an Engine and Sole Library mode. Additionally if you're using a FIXP protocol with Artio then an Artio instance only supports a single FIXP protocol, but can support multiple different FIX versions concurrently.
+
+There are also differences in feature support between different FIXP protocols:
+
+| Feature                    | iLink3   | Binary EntryPoint |
+| -------------------------- | -------- | ----------------- |
+| Initiator / Client         | Yes      | No                |
+| Acceptor / Server          | No       | Yes               |
+| Interleaved Retransmission | Yes      | No                |
+| Slow Consumer Disconnect   | Yes      | No                |
 
 # How to get started
 
+Take a look at the pages for [iLink3](https://github.com/real-logic/artio/wiki/ilink3-support) or [Binary Entrypoint](https://github.com/real-logic/artio/wiki/binary-entrypoint-support)
