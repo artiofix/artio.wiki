@@ -170,8 +170,8 @@ Finally the slow consumer support within Artio has been removed. It's approach i
 
 ## Logging and Debugging
 
-The iLink3 implementation offers two LogTags for printing out session level (`ILINK_SESSION`) and business level (`ILINK_BUSINESS`) messages. These can be configured through commandline Java properties, for example:
+The iLink3 implementation offers two LogTags for printing out session level (`FIXP_SESSION`) and business level (`FIXP_BUSINESS`) messages. These can be configured through commandline Java properties, for example:
 
-```-Dfix.core.debug=ILINK_SESSION,ILINK_BUSINESS```
+```-Dfix.core.debug=FIXP_SESSION,FIXP_BUSINESS```
 
 In order to inspect the produced archive of messages the `FixArchivePrinter` has been updated to support printing out of iLink3 messages.
