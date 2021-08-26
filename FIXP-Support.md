@@ -25,7 +25,7 @@ There are also differences in feature support between different FIXP protocols:
 | Initiator / Client         | Yes      | No                |
 | Acceptor / Server          | No       | Yes               |
 | Interleaved Retransmission | Yes      | No                |
-| Slow Consumer Disconnect   | Yes      | No                |
+| Slow Consumer Disconnect   | No       | Yes               |
 
 # How to get started
 
