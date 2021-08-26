@@ -30,3 +30,11 @@ There are also differences in feature support between different FIXP protocols:
 # How to get started
 
 Take a look at the pages for [iLink3](https://github.com/real-logic/artio/wiki/ilink3-support) or [Binary Entrypoint](https://github.com/real-logic/artio/wiki/binary-entrypoint-support)
+
+
+# Logging and Debugging
+The FIXP implementations offers two LogTags for printing out session level (FIXP_SESSION) and business level (FIXP_BUSINESS) messages. These can be configured through commandline Java properties, for example:
+
+-Dfix.core.debug=FIXP_SESSION,FIXP_BUSINESS
+
+In order to inspect the produced archive of messages the FixArchivePrinter has been updated to support printing out of FIXP messages.
