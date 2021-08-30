@@ -45,6 +45,18 @@ Please refer to Artio's normal documentation and samples for examples of how to 
 
 ## Accepting Connections
 
+You can take a look at a working example in the `uk.co.real_logic.artio.example_fixp_exchange` package of the `artio-samples` project. This can be run with the sample program `uk.co.real_logic.artio.system_tests.FixPExchangeApplication`.
+
+Firstly in order to accept Binary EntryPoint connections you need to set `EngineConfiguration` configuration option: `configuration.acceptFixPProtocol(FixPProtocolType.BINARY_ENTRYPOINT)`.
+
+```
+configuration.fixPAuthenticationStrategy((context, authProxy) ->
+{
+    System.out.println("Request to authenticate: " + context);
+    authProxy.accept();
+});
+```
+
 ## Sending Application level Messages
 
 ## Artio implementation differences compared to FIX
