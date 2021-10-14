@@ -90,7 +90,11 @@ When you set this flag the normal codecs are still generated and used by the Gat
 
 ## Overloading Codecs
 
-## Codec API
+Some venues provide XML file definitions that are split into data and transport files for their FIX 5.0 / FIXT transports. In order to support that you can provide multiple file arguments to the `CodecGenerationTool` with both the transport and data files.
+
+## Codec Generation API
+
+Whilst the `CodecGenerationTool` provides a good way to get started with generating codecs using Artio it's not the only way to control codec generation. More configuration options, for example Shared Codecs, can be found by using the programmatic API provided by the `CodecGenerator` class. This approach is also more appropriate for tooling that wraps Artio.
 
 ## Shared Codecs
 
