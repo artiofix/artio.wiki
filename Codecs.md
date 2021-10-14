@@ -100,7 +100,11 @@ Shared codecs solve this problem by providing a way of generating codecs for a s
 
 ### Configuration
 
-API based configuration must be used in order to configure the shared codec abstraction. Instead of using the `fileNames` or `fileStreams` configuration option to provide XML dictionary files the `sharedCodecsEnabled()` option should be used which returns a `SharedCodecConfiguration` object. The `withDictionary` option can be used in order to add a new dictionary to the configuration.
+API based configuration must be used in order to configure the shared codec abstraction. Instead of using the `fileNames()` or `fileStreams()` configuration option to provide XML dictionary files the `sharedCodecsEnabled()` option should be used which returns a `SharedCodecConfiguration` object. The `withDictionary()` option can be used in order to add a new dictionary to the configuration.
+
+### Source Code Layout and Compilation
+
+Each dictionary is generated into a package with a normalised version of its dictionary name in. By default each dictionary's generated code is placed into a separate directory. Each dictionary has a compilation dependency upon the shared code, but no dictionary depends upon another dictionary and they can all be compiled separately.
 
 ### Fields
 
@@ -119,10 +123,14 @@ Fields are incorporated within the shared dictionary when they have the same nam
 
 ### Enum Types
 
-Unions
+If fields are enum types across several dictionaries then new unified enum types are created from the enum values in different dictionaries using the following rules:
 
-### Messages, Groups and Components
+1) If there are no collisions between the name and representation of an enum value then an entry is created for that name and representation.
+2) If there is an enum name that has different representative values in different dictionaries then an enum entry is created using the most frequent value using the name and every other name/value pair is represented in the enum called `$name_$representation`.
+3) If there is an enum value that has different names in different dictionaries then an enum entry is created using the most frequent name and javadoc is generated for that entry with the alternative names in.
 
+### Aggregate types: Messages, Groups and Components
 
+Messages and Groups that are represented by classes have their shared code generated into abstract classes that are extended whilst Components that are represented by interfaces have their shared code generated into interfaces.
 
 NB: current shared codecs API should be considered experimental and may change in future Artio versions.
