@@ -96,6 +96,33 @@ When you set this flag the normal codecs are still generated and used by the Gat
 
 Often buy-side FIX users that connect to many venues have situations with many FIX dictionaries where the overwhelming majority of their logic is common to those different FIX dictionaries.  This can be inconvenient for users because Artio's codecs are strongly typed and thus require a lot of duplication of code between the different, but mostly similar, FIX dictionaries.
 
-Shared codecs solve this problem by providing a way of generating codecs for a set of different FIX that automatically extracts a shared abstraction layer in the form of abstract classes and interfaces that operate over those 
+Shared codecs solve this problem by providing a way of generating codecs for a set of different FIX that automatically extracts a shared abstraction layer in the form of abstract classes and interfaces that operate over those different FIX dictionaries in order to enable common code to be written.
+
+### Configuration
+
+API based configuration must be used in order to configure the shared codec abstraction. Instead of using the `fileNames` or `fileStreams` configuration option to provide XML dictionary files the `sharedCodecsEnabled()` option should be used which returns a `SharedCodecConfiguration` object. The `withDictionary` option can be used in order to add a new dictionary to the configuration.
+
+### Fields
+
+Fields are incorporated within the shared dictionary when they have the same name and type. Additionally Artio's codec sharing merges types in order to increase the opportunity for sharing according to several rules:
+
+1) Field types that are fundamentally the same data representation but with a different name, for example INT and SEQNUM or FLOAT and PRICE are unified to common basetypes.
+2) If there are clashes between the following pairs of base types they are unified according to this table:
+
+| First Type | Second Type | Unified Type |
+| ---------- | ----------- | ------------ |
+| CHAR       | STRING      | STRING       |
+| INT        | STRING      | STRING       |
+| TIMESTAMP  | STRING      | STRING       |
+| INT        | CHAR        | STRING       |
+| INT        | TIMESTAMP   | STRING       |
+
+### Enum Types
+
+Unions
+
+### Messages, Groups and Components
+
+
 
 NB: current shared codecs API should be considered experimental and may change in future Artio versions.
