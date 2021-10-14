@@ -87,3 +87,15 @@ Flyweight decoders are an alternative set of codecs that can offer a performance
 You can set the Java system property of `fix.codecs.flyweight` (eg: `-Dfix.codecs.flyweight=true`) when running the `CodecGenerationTool` in order to generate the flyweighting codecs. These will be generated in the `uk.co.real_logic.artio.decoder_flyweight` package. The external API maintains symmetry with that of the normal codecs, but different classes are generated because the programming model is different: copying vs flyweighting.
 
 When you set this flag the normal codecs are still generated and used by the Gateway's session logic. This allows applications to have a mixed usage model. In other words to use the normal, easier to use, codecs in most places and flyweighted codecs on their application critical path.
+
+## Overloading Codecs
+
+## Codec API
+
+## Shared Codecs
+
+Often buy-side FIX users that connect to many venues have situations with many FIX dictionaries where the overwhelming majority of their logic is common to those different FIX dictionaries.  This can be inconvenient for users because Artio's codecs are strongly typed and thus require a lot of duplication of code between the different, but mostly similar, FIX dictionaries.
+
+Shared codecs solve this problem by providing a way of generating codecs for a set of different FIX that automatically extracts a shared abstraction layer in the form of abstract classes and interfaces that operate over those 
+
+NB: current shared codecs API should be considered experimental and may change in future Artio versions.
