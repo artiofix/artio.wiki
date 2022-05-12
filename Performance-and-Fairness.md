@@ -23,4 +23,4 @@ Once a FIX connection has gone into a slow consumer state then there are two res
 1. We continue to send messages to that FIX connection as fast as is possible and they eventually catchup with  Artio's Aeron stream and become a normal FIX connection.
 2. The counter party's performance limitations stop us from writing messages fast enough to the FIX connection and they fall further behind.
 
-The point at which they get disconnected is when there is over `EngineConfiguration.senderMaxBytesInBuffer()` bytes in the internal Aeron stream that are behind the TCP stream.
+The point at which they get disconnected is when there is over `EngineConfiguration.senderMaxBytesInBuffer()` bytes in the internal Aeron stream that are behind the TCP stream. Alternatively, if no bytes are able to be written for longer than `EngineConfiguration.slowConsumerTimeoutInMs()` then the connection will be disconnected.
