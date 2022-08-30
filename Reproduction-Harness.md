@@ -13,8 +13,7 @@ In order to make a reproduction run more accurate then `EngineConfiguration.writ
 
 ### At the Library
 
-Library Id mapping: Just configure the library id
-Each Library needs to make
+When configuring the `FixLibrary` for reproduction mode you need to invoke `LibraryConfiguration.reproduceInbound()` with the start and end times of your reproduction. Each library instance needs to use the same library id as with the original run, in order to facilitate this the `LibraryConfiguration.libraryId()` method has been added that can set a library id, rather than them always being randomly generated. Take care to ensure that libraries are given distinct library ids from each other. Giving multiple libraries the same id within the same run isn't supported and can lead to bugs occurring.
 
 ### Caveats and Limitations
  * In reproduction mode Artio ignores bind operations.
