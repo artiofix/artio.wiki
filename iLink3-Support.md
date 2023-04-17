@@ -16,7 +16,7 @@ Artio does not currently implement the fault tolerance system for iLink3. Though
 
 ## Setup your project
 
-Currently in order to build iLink3 you need to build a custom iLink3 because the Artio open source project doesn't distribute the required ilinkbinary.xml SBE schema. This file can be downloaded from the [CME SFTP server](https://www.cmegroup.com/confluence/display/EPICSANDBOX/iLink+3+Binary+Order+Entry+-+Business+Layer#iLink3BinaryOrderEntryBusinessLayer-OrderEntryServiceGateway) and should be placed at the location `artio-ilink3-codecs/src/main/resources/uk/co/real_logic/artio/ilink/ilinkbinary.xml` within the Artio project structure. After downloading the XML file you can run the following command to build Artio with iLink3 support enabled:
+Currently in order to build iLink3 you need to build a custom iLink3 because the Artio open source project doesn't distribute the required `ilinkbinary.xml` SBE schema. This file can be downloaded from the [CME SFTP server](https://www.cmegroup.com/confluence/display/EPICSANDBOX/iLink+3+Binary+Order+Entry+-+Business+Layer#iLink3BinaryOrderEntryBusinessLayer-OrderEntryServiceGateway) and should be placed at the location `artio-ilink3-codecs/src/main/resources/uk/co/real_logic/artio/ilink/ilinkbinary.xml` within the Artio project structure. After downloading the XML file you can run the following command to build Artio with iLink3 support enabled:
 
 ```./gradlew -Dfix.core.iLink3Enabled=true```
 
