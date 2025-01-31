@@ -4,7 +4,7 @@ Session metadata is an easy way to associate information about your internal sys
  * As an acceptor you might store an internal company identifier that corresponds to a FIX session.
  * Store topic identifiers that a Session's messages may come from.
 
-Metadata is just a series of bytes and any encoding format can be used though binary formats, such as [SBE](https://github.com/real-logic/simple-binary-encoding), are strongly encouraged for performance reasons. Note: metadata can be read when sessions are connected or disconnected and it persists over engine restarts if the sequence numbers are persistent.
+Metadata is just a series of bytes and any encoding format can be used though binary formats, such as [SBE](https://github.com/aeron-io/simple-binary-encoding), are strongly encouraged for performance reasons. Note: metadata can be read when sessions are connected or disconnected and it persists over engine restarts if the sequence numbers are persistent.
 
 ## Writing
 You can write metadata using either the `FixLibrary.writeMetaData()` or the overloads of `Session.send()` that take a metadata buffer. The return `Reply` object of `FixLibrary.writeMetaData()` can be used to know when the write has completed.

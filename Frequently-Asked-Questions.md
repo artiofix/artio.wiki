@@ -1,6 +1,6 @@
 ### How do I easily see the internal messages and debug things?
 
-See [The logging page](https://github.com/real-logic/artio/wiki/Operational-Concerns#logging)
+See [The logging page](https://github.com/artiofix/artio/wiki/Operational-Concerns#logging)
 
 ### How can I inspect the FIX Engine's archive of messages and find messages that I'm looking for?
 
@@ -22,7 +22,7 @@ We don't checksum in flight messages, which means that any non-ECC memory is vul
 
 ### How do I generate custom FIX protocols to use with the Gateway?
 
-The gateway ships with `uk.co.real_logic.fix_gateway.dictionary.CodecGenerationTool` which generates codecs in the appropriate style for use with the FIX Gateway. By default the gateway depends upon a minimal FIX protocol that just includes the session codecs. If practice you want to exclude these session codecs from the build in order to use a real FIX protocol that a venue has provided, in order to do this simply exclude the project `fix-gateway-session-codecs` from your dependency graph. An example of this can be seen in the [FIX Integration](https://github.com/real-logic/fix-integration) project that generates full FIX 4.2 and 4.4 codecs for the purpose of integration testing.
+The gateway ships with `uk.co.real_logic.fix_gateway.dictionary.CodecGenerationTool` which generates codecs in the appropriate style for use with the FIX Gateway. By default the gateway depends upon a minimal FIX protocol that just includes the session codecs. If practice you want to exclude these session codecs from the build in order to use a real FIX protocol that a venue has provided, in order to do this simply exclude the project `fix-gateway-session-codecs` from your dependency graph. An example of this can be seen in the [FIX Integration](https://github.com/artiofix/fix-integration) project that generates full FIX 4.2 and 4.4 codecs for the purpose of integration testing.
 
 ### How can I customise the session replay functionality?
 

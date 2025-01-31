@@ -22,7 +22,7 @@ You may wish to integrate Artio's debug logger with some other external logging 
 
 # Monitoring and Statistical Counters
 
-In order to monitor the progress of Artio in production it's helpful to be aware of a number of counters that are exported from the Artio system. These are exposed via [Aeron's well documented counter mechanism](https://github.com/real-logic/aeron/wiki/Monitoring-and-Debugging). Generally these counters measure failure events. Each class of counter has a type ID associated with it and documented below:
+In order to monitor the progress of Artio in production it's helpful to be aware of a number of counters that are exported from the Artio system. These are exposed via [Aeron's well documented counter mechanism](https://github.com/aeron-io/aeron/wiki/Monitoring-and-Debugging). Generally these counters measure failure events. Each class of counter has a type ID associated with it and documented below:
 
 ## Engine-wide Counters
 

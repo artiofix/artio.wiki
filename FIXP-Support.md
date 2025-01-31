@@ -29,7 +29,7 @@ There are also differences in feature support between different FIXP protocols:
 
 # How to get started
 
-Take a look at the pages for [iLink3](https://github.com/real-logic/artio/wiki/ilink3-support) or [Binary Entrypoint](https://github.com/real-logic/artio/wiki/binary-entrypoint-support)
+Take a look at the pages for [iLink3](https://github.com/artiofix/artio/wiki/ilink3-support) or [Binary Entrypoint](https://github.com/artiofix/artio/wiki/binary-entrypoint-support)
 
 
 # Logging and Debugging

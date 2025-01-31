@@ -25,7 +25,7 @@ Artio is a high-performance FIX and FIXP Gateway.
 
 ### For Developers
 
-If you're interested in the overall Design Principles for development then take a look at the Aeron [document on that topic](https://github.com/real-logic/aeron/wiki/Design-Principles)
+If you're interested in the overall Design Principles for development then take a look at the Aeron [document on that topic](https://github.com/aeron-io/aeron/wiki/Design-Principles)
 
 1. [Architecture](wiki/Architecture)
 1. [Logging Module](wiki/Logging-Module)

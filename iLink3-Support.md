@@ -34,7 +34,7 @@ dependencies {
 ## Configuring and connecting to CME
 
 Please refer to Artio's normal documentation and samples for examples of how to setup a `FixEngine` and `FixLibrary` within your project. These examples assume that you have a connected Library and go from there.
-You can also refer to the [ILink3SystemTest](https://github.com/real-logic/artio/blob/master/artio-ilink-system-tests/src/test/java/uk/co/real_logic/artio/ilink/ILink3SystemTest.java) as an example of how to connect to a system.
+You can also refer to the [ILink3SystemTest](https://github.com/artiofix/artio/blob/master/artio-ilink-system-tests/src/test/java/uk/co/real_logic/artio/ilink/ILink3SystemTest.java) as an example of how to connect to a system.
 
 ```
 // (1) Setup a FixLibrary and Engine that we will refer to later.
