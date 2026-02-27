@@ -76,6 +76,10 @@ Codec validation can be switched on or off at runtime by setting the Java system
 
 In order to validate a FIX message that you have received and parsed, call `validate()` on your decoder. Its boolean return value denotes whether the message is valid or not. If it's invalid then you can call `decoder.invalidTagId()` to see which tag caused the validation to fail and `decoder.rejectReason()` to see the reason why it failed.
 
+### Unknown Fields validation
+
+It's possible to disable just the unknown fields validation while decoding a message by setting the Java system property `fix.codecs.reject_unknown_field` to `false`. 
+
 ### Resets
 
 If you've received a message and plan to parse another message then you should call `reset()` on the decoder to ensure that no fields that were set from the previous message are still in use.
