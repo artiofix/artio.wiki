@@ -14,13 +14,5 @@ Back pressure is an approach to handling situations where consumers of messages 
 
 # Slow Consumer support
 
-Artio has a concept of a slow FIX consumer. This is a FIX connection that has started to lag behind its processing of messages and is slow. We detect slowness based upon the processing of messages. When Artio attempts to write a FIX message if it cannot completely write the FIX message to your operating systems' TCP channel then it marks the FIX session as being a slow consumer. This may sound like a low bar for something to be marked as slow but its worth unpacking what this means for a moment.
-
-If you can't write the bytes of a FIX message via TCP then it means that back pressure at the TCP layer (via either Flow Control or Congestion Control algorithms) has occurred in order to limit the number of bytes in flight. Additionally the two machines that the TCP connection is between both have buffers at either end. So your counter party at this point is sizeof(their TCP receive buffer) + TCP bytes in flight + sizeof(your TCP send buffer) behind.
-
-Once a FIX connection has gone into a slow consumer state then there are two resulting outcomes:
-
-1. We continue to send messages to that FIX connection as fast as is possible and they eventually catchup with  Artio's Aeron stream and become a normal FIX connection.
-2. The counter party's performance limitations stop us from writing messages fast enough to the FIX connection and they fall further behind.
-
-The point at which they get disconnected is when there is over `EngineConfiguration.senderMaxBytesInBuffer()` bytes in the internal Aeron stream that are behind the TCP stream. Alternatively, if no bytes are able to be written for longer than `EngineConfiguration.slowConsumerTimeoutInMs()` then the connection will be disconnected.
+Artio has a concept of a slow FIX consumer. This is a FIX connection that has started to lag behind its processing of messages and is slow. We detect slowness based upon the processing of messages. When Artio attempts to write a FIX message if it cannot completely write the FIX message to your operating systems' TCP channel then it marks the FIX session as being a slow consumer. More details can be found 
+[here](https://github.com/artiofix/artio/wiki/Slow-Consumer).
