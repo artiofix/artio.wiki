@@ -36,7 +36,7 @@ Failed Replay - `10002` - Failed to successfully offer a message on the replay A
 
 Messages Read - `10003` - the number of fully framed FIX messages read off of the TCP connection. This excludes the messages with an invalid checksum value.
 
-Bytes In Buffer - `10004` - the number of bytes that have been queued up ready to be sent, but not sent yet. This number should be 0 for any FIX session that isn't a [Slow Consumer](wiki/Performance-and-Fairness).
+Bytes In Buffer - `10004` - the number of bytes that have been queued up ready to be sent, but not sent yet. This number should be 0 for any FIX session that isn't a [Slow Consumer](https://github.com/artiofix/artio/wiki/Slow-Consumer).
 
 Invalid Library Attempts - `10005` - the number of messages, attempted to be sent, that have been ignored because the wrong library sent them. This indicates that a library believes it owns a Session when it actually doesn't.
 
